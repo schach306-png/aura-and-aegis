@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Portal | Aura & Aegis</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background-color: #050505;">
+
+  <header>
+    <a href="collection.html" class="logo">Aura & Aegis</a>
+    <nav>
+      <ul>
+        <li><a href="collection.html">View Collection</a></li>
+        <li><span style="color: var(--accent-red); font-weight: bold;"><i class="fa-solid fa-shield-halved"></i> SECURE PORTAL</span></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="portal-container" id="portal-view">
+    <!-- Map Area Mockup -->
+    <div class="map-view">
+      <div class="location-ping" id="map-ping" style="display: none;"></div>
+      <div class="location-dot" id="map-dot" style="background: #00e676; box-shadow: 0 0 15px #00e676;"></div>
+      <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); padding: 10px 15px; border-radius: 8px; font-family: monospace; color: #fff; font-size: 12px; border: 1px solid var(--glass-border);">
+        LAT: <span id="lat-text">--</span><br>
+        LNG: <span id="lng-text">--</span><br>
+        <span id="update-text" style="color: #00e676;">STATUS: SAFE</span>
+      </div>
+    </div>
+
+    <!-- Status Panel -->
+    <div class="status-panel">
+      <div class="status-card">
+        <h3>Wearer Status</h3>
+        <div class="status-indicator">
+          <div class="dot safe" id="status-dot"></div>
+          <span id="status-text" style="color: #00e676;">SAFE</span>
+        </div>
+        <p id="status-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 15px;">
+          No active emergency detected.
+        </p>
+      </div>
+
+      <div class="status-card">
+        <h3>Live Feed (Encrypted)</h3>
+        <div class="video-feed" id="video-feed" style="border-color: #333;">
+          <div class="static-noise"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.2); font-size: 3rem;">
+            <i class="fa-solid fa-video-slash" id="video-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card" style="display: flex; gap: 15px;">
+        <button class="btn-primary" id="btn-911" style="flex: 1; padding: 12px; font-size: 0.9rem; background: #fff; color: #000; opacity: 0.5; pointer-events: none;" onclick="actionSOS('RESOLVED')">
+          <i class="fa-solid fa-phone"></i> Call 911
+        </button>
+        <button class="btn-primary" id="btn-dispatch" style="flex: 1; padding: 12px; font-size: 0.9rem; background: var(--accent-red); color: #fff; opacity: 0.5; pointer-events: none;" onclick="actionSOS('DISPATCHED')">
+          <i class="fa-solid fa-car-side"></i> Dispatch Help
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>

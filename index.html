@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Aura & Aegis</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Aura & Aegis</a>
+    <nav>
+      <ul>
+        <li><a href="collection.html">View Collection</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero" style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="feature-card" style="max-width: 450px; width: 100%; background: var(--bg-card);">
+      <h2 style="font-family: var(--font-serif); color: var(--rose-gold); margin-bottom: 20px;">Welcome Back</h2>
+      <p style="color: var(--text-muted); margin-bottom: 30px;">Login to access your account or tracking portal.</p>
+      
+      <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+        <label style="display: block; margin-bottom: 8px; color: var(--text-muted);">I am a...</label>
+        <select id="login-role" class="form-input">
+          <option value="wearer">Wearer (Device Owner)</option>
+          <option value="contact">Emergency Contact</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+        <label style="display: block; margin-bottom: 8px; color: var(--text-muted);">Username or Email</label>
+        <input type="text" id="login-username" class="form-input" placeholder="Enter username">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 30px; text-align: left;">
+        <label style="display: block; margin-bottom: 8px; color: var(--text-muted);">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="Enter password">
+      </div>
+
+      <div id="login-error" style="color: var(--accent-red); margin-bottom: 15px; display: none; font-size: 0.9rem;"></div>
+
+      <button class="btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="handleLogin()">Login</button>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">Don't have an account? <a href="signup.html" style="color: var(--rose-gold); text-decoration: none;">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
